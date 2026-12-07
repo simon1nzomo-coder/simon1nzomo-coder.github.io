@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simon Mutuku Nzomo — TSC-registered educator, Mathematics specialist and AI training contributor based in Nairobi, Kenya.">
+  <meta name="theme-color" content="#101b32">
+  <title>Simon Mutuku Nzomo | Education & AI Evaluation Portfolio</title>
+  <style>
+    :root {
+      --navy: #101b32;
+      --navy-2: #182744;
+      --blue: #4f7cff;
+      --blue-dark: #315fe0;
+      --cyan: #83d8e7;
+      --ink: #1c2940;
+      --muted: #65738a;
+      --line: #e4eaf2;
+      --paper: #ffffff;
+      --bg: #f5f7fb;
+      --soft: #edf2ff;
+      --green: #1c8665;
+      --shadow: 0 18px 55px rgba(16, 27, 50, .09);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--bg);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; background: rgba(16,27,50,.96);
+      backdrop-filter: blur(12px); color: white; border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      color: var(--navy); background: linear-gradient(135deg, var(--cyan), #d9f7fb); font-weight: 900;
+    }
+    .navlinks { display: flex; gap: 25px; align-items: center; }
+    .navlinks a { text-decoration: none; color: #d6deed; font-size: .91rem; }
+    .navlinks a:hover { color: white; }
+    .nav-cta { border: 1px solid rgba(255,255,255,.3); padding: 8px 14px; border-radius: 999px; }
+    .hero {
+      color: white; overflow: hidden; position: relative;
+      background: radial-gradient(circle at 84% 18%, rgba(79,124,255,.28), transparent 30%),
+                  radial-gradient(circle at 8% 90%, rgba(131,216,231,.13), transparent 30%),
+                  linear-gradient(125deg, var(--navy), #172b50 75%);
+      padding: 92px 0 86px;
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(230px,.75fr); gap: 60px; align-items: center; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .16em; font-weight: 800; font-size: .76rem; }
+    h1 { font-size: clamp(2.65rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.055em; margin: 17px 0 20px; max-width: 780px; }
+    .hero p { color: #d3dced; max-width: 690px; font-size: 1.12rem; margin: 0; }
+    .hero strong { color: white; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      padding: 12px 18px; border-radius: 10px; font-weight: 750; text-decoration: none;
+      border: 1px solid transparent; transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-light { background: white; color: var(--navy); }
+    .button-outline { color: white; border-color: rgba(255,255,255,.35); }
+    .hero-card {
+      border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.07);
+      border-radius: 24px; padding: 25px; box-shadow: 0 20px 60px rgba(0,0,0,.13);
+    }
+    .profile-photo {
+      width: 142px; height: 158px; display: block; object-fit: cover; object-position: center 22%;
+      border-radius: 22px; border: 4px solid rgba(255,255,255,.92); margin-bottom: 20px;
+      background: #fff; box-shadow: 0 10px 28px rgba(0,0,0,.16);
+    }
+    .hero-card .small-label { color: #aebbd0; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; font-weight: 800; }
+    .hero-card h2 { font-size: 1.22rem; margin: 5px 0 8px; }
+    .hero-card p { font-size: .92rem; }
+    .availability { display: flex; align-items: center; gap: 9px; color: #e5f8f2; font-size: .88rem; margin-top: 18px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #5fe0ad; box-shadow: 0 0 0 4px rgba(95,224,173,.13); }
+    .quickfacts { background: white; border-bottom: 1px solid var(--line); }
+    .facts-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .fact { padding: 22px 18px; border-right: 1px solid var(--line); }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border: 0; }
+    .fact b { display: block; font-size: .98rem; }
+    .fact span { color: var(--muted); font-size: .82rem; }
+    section.content-section { padding: 76px 0; }
+    .section-heading { max-width: 760px; margin-bottom: 30px; }
+    .kicker { color: var(--blue-dark); font-size: .76rem; font-weight: 850; text-transform: uppercase; letter-spacing: .15em; }
+    h2.section-title { font-size: clamp(1.8rem,3vw,2.55rem); letter-spacing: -.04em; line-height: 1.15; margin: 8px 0 12px; color: var(--navy); }
+    .section-intro { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    .panel, .skill-card, .experience-card, .sample-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .panel { padding: 29px; }
+    .panel p { color: var(--muted); margin: 0 0 14px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .highlight-panel { background: var(--soft); border-color: #dce5ff; box-shadow: none; }
+    .highlight-panel h3, .panel h3 { margin: 0 0 10px; color: var(--navy); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .pill { background: white; border: 1px solid #dce5f5; color: #334a76; border-radius: 999px; padding: 6px 11px; font-size: .8rem; font-weight: 700; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .skill-card { padding: 23px; box-shadow: none; }
+    .skill-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--soft); color: var(--blue-dark); font-weight: 900; font-size: 1.05rem; }
+    .skill-card h3 { margin: 14px 0 6px; color: var(--navy); font-size: 1.02rem; }
+    .skill-card p { color: var(--muted); margin: 0; font-size: .91rem; }
+    .experience-list { display: grid; gap: 15px; }
+    .experience-card { padding: 25px 27px; box-shadow: none; display: grid; grid-template-columns: 185px 1fr; gap: 25px; }
+    .experience-date { color: var(--blue-dark); font-size: .82rem; font-weight: 800; }
+    .experience-card h3 { color: var(--navy); margin: 0 0 4px; font-size: 1.08rem; }
+    .experience-card .org { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+    .experience-card p { color: var(--muted); margin: 0; font-size: .93rem; }
+    .education-strip { margin-top: 18px; background: var(--navy); color: white; border-radius: var(--radius); padding: 25px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .education-strip p { margin: 3px 0 0; color: #c5d0e2; font-size: .9rem; }
+    .education-strip .year { color: var(--cyan); font-weight: 800; white-space: nowrap; }
+    .sample-card { overflow: hidden; }
+    .sample-top { background: var(--navy-2); color: white; padding: 22px 27px; display: flex; justify-content: space-between; gap: 15px; align-items: center; }
+    .sample-top h3 { margin: 0; font-size: 1.08rem; }
+    .sample-top span { color: #c4d1e6; font-size: .82rem; }
+    .sample-content { padding: 27px; }
+    .sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .answer-box { background: #f7f9fc; border: 1px solid var(--line); border-radius: 13px; padding: 18px; }
+    .answer-box.correct { background: #f0faf6; border-color: #ccebdd; }
+    .answer-label { color: var(--muted); font-size: .74rem; font-weight: 850; text-transform: uppercase; letter-spacing: .1em; }
+    .answer-box p { margin: 8px 0 0; }
+    .calculation { font: 1.05rem/1.9 Georgia,serif; background: white; border-radius: 9px; padding: 12px 14px; margin-top: 12px; color: var(--navy); }
+    .criteria { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .criteria span { font-size: .78rem; padding: 6px 10px; background: var(--soft); border-radius: 7px; color: #38538c; font-weight: 700; }
+    .disclaimer { color: var(--muted); font-size: .82rem; margin: 17px 0 0; }
+    .credentials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .credential { padding: 21px 23px; background: white; border: 1px solid var(--line); border-radius: 15px; }
+    .credential b { display: block; color: var(--navy); }
+    .credential span { color: var(--muted); font-size: .88rem; }
+    .contact-section { padding: 10px 0 76px; }
+    .contact-box {
+      background: linear-gradient(120deg, var(--navy), #1b3765); border-radius: 25px;
+      padding: clamp(28px,5vw,48px); color: white; display: flex; justify-content: space-between;
+      align-items: center; gap: 30px; box-shadow: var(--shadow);
+    }
+    .contact-box h2 { font-size: clamp(1.8rem,3vw,2.5rem); letter-spacing: -.04em; margin: 7px 0 10px; }
+    .contact-box p { color: #d0d9e9; margin: 0; max-width: 620px; }
+    .contact-details { display: flex; flex-wrap: wrap; gap: 20px 28px; margin-top: 22px; }
+    .contact-details a { color: white; text-decoration: none; font-weight: 700; }
+    .contact-details a:hover { text-decoration: underline; }
+    .contact-action { flex-shrink: 0; }
+    footer { padding: 24px 0 32px; color: var(--muted); font-size: .83rem; text-align: center; }
+    .backtop { color: var(--blue-dark); text-decoration: none; font-weight: 700; margin-left: 8px; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-card { max-width: 440px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .facts-grid { grid-template-columns: repeat(2,1fr); }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .fact:nth-child(3) { padding-left: 0; }
+      .experience-card { grid-template-columns: 1fr; gap: 7px; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav { padding: 13px 0; align-items: flex-start; flex-direction: column; gap: 10px; }
+      .navlinks { gap: 13px; flex-wrap: wrap; }
+      .navlinks a { font-size: .82rem; }
+      .nav-cta { display: none; }
+      .hero { padding: 62px 0; }
+      .hero p { font-size: 1rem; }
+      section.content-section { padding: 55px 0; }
+      .skills-grid, .sample-grid, .credentials-grid { grid-template-columns: 1fr; }
+      .sample-top { align-items: flex-start; flex-direction: column; }
+      .sample-content { padding: 18px; }
+      .education-strip { align-items: flex-start; flex-direction: column; }
+    }
+    @media print {
+      .topbar, .hero-actions, .contact-action, .backtop { display: none !important; }
+      body { background: white; }
+      .hero { background: white; color: var(--navy); padding: 25px 0; }
+      .hero p, .hero-card p, .hero-card .small-label { color: var(--muted); }
+      .hero-card, .panel, .skill-card, .experience-card, .sample-card { box-shadow: none; break-inside: avoid; }
+      .hero-card { border-color: var(--line); }
+      .availability { color: var(--green); }
+      section.content-section { padding: 28px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Simon Mutuku Nzomo home">
+        <span class="brand-mark">SN</span><span>SIMON MUTUKU NZOMO</span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#sample">Work sample</a><a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Educator · Mathematics · AI training contributor</div>
+          <h1>Clear thinking.<br>Accurate answers.<br>Useful learning.</h1>
+          <p>I am a <strong>TSC-registered educator</strong> with a Bachelor of Education (Arts) and practical experience teaching Mathematics and Business Studies. I bring a teacher's perspective to checking reasoning, identifying errors and explaining accurate solutions clearly.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="mailto:simon1nzomo@gmail.com?subject=Professional%20opportunity">Get in touch <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#sample">Explore my work sample ↓</a>
+            <a class="button button-outline" href="#" onclick="window.print(); return false;">Print / Save as PDF</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Professional summary">
+          <img class="profile-photo" src="simon_profile_photo.png" alt="Profile photograph of Simon Mutuku Nzomo">
+          <div class="small-label">Professional focus</div>
+          <h2>Education & AI response quality</h2>
+          <p>Mathematics assessment, educational content review, written feedback and participation in AI training activities.</p>
+          <div class="availability"><span class="dot"></span> Available for 20+ hours per week</div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="quickfacts">
+      <div class="container facts-grid">
+        <div class="fact"><b>B.Ed. (Arts)</b><span>Kenyatta University</span></div>
+        <div class="fact"><b>Mathematics</b><span>Teaching subject</span></div>
+        <div class="fact"><b>AI training</b><span>MargVoice participation</span></div>
+        <div class="fact"><b>Nairobi, Kenya</b><span>Remote opportunities</span></div>
+      </div>
+    </div>
+
+    <section class="content-section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Introduction</div>
+          <h2 class="section-title">A teacher's eye for accuracy and explanation.</h2>
+          <p class="section-intro">My teaching experience has trained me to look beyond whether an answer sounds convincing. I consider the method, reasoning, accuracy and whether the explanation helps someone understand the topic.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>My professional approach</h3>
+            <p>I prepare lessons, assess learner responses, identify calculation errors and misconceptions, and give feedback that explains how to improve. These skills provide a strong foundation for educational content review and AI response evaluation.</p>
+            <p>I value careful reading, clear written communication, consistency and evidence-based judgement. I am interested in applying these strengths to projects that assess the quality and usefulness of AI-generated educational content.</p>
+          </article>
+          <aside class="panel highlight-panel">
+            <h3>What I bring</h3>
+            <p><strong>Subject knowledge:</strong> Mathematics and Business Studies.</p>
+            <p><strong>Evaluation mindset:</strong> checking calculations, logic, relevance and clarity.</p>
+            <p><strong>Communication:</strong> structured explanations and constructive feedback.</p>
+            <p><strong>Availability:</strong> 20+ hours per week.</p>
+            <div class="pill-row"><span class="pill">Analytical</span><span class="pill">Detail-oriented</span><span class="pill">Evidence-minded</span><span class="pill">Collaborative</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Capabilities</div>
+          <h2 class="section-title">Skills relevant to educational AI projects</h2>
+          <p class="section-intro">These capabilities are grounded in my education, teaching practice and participation in AI training activities.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon">∑</div><h3>Mathematical reasoning</h3><p>Working through calculations, checking formulas and identifying errors in problem-solving steps.</p></article>
+          <article class="skill-card"><div class="skill-icon">✓</div><h3>Answer assessment</h3><p>Reviewing learner responses against lesson objectives and expected learning outcomes.</p></article>
+          <article class="skill-card"><div class="skill-icon">✎</div><h3>Clear corrections</h3><p>Explaining mistakes and presenting corrected methods in structured, accessible language.</p></article>
+          <article class="skill-card"><div class="skill-icon">◎</div><h3>Content review</h3><p>Considering accuracy, relevance, completeness and whether a response addresses the question.</p></article>
+          <article class="skill-card"><div class="skill-icon">AI</div><h3>AI training exposure</h3><p>Participation in MargVoice training and data contribution activities, following task instructions and quality guidelines.</p></article>
+          <article class="skill-card"><div class="skill-icon">▦</div><h3>Digital tools</h3><p>Microsoft Word, Excel, Desmos and digital resources used in educational work.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Background</div>
+          <h2 class="section-title">Experience & education</h2>
+          <p class="section-intro">A combination of classroom teaching, learner instruction and participation in AI training activities.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-card">
+            <div class="experience-date">2025 – Present</div>
+            <div><h3>Skating Coach & Children's Sports Instructor</h3><div class="org">Tutti Music Services</div><p>Instruct learners from PP1/PP2 through Grade 6 and Junior Secondary. Lead groups of approximately 25–30 learners, observe performance, identify mistakes, demonstrate techniques and provide corrective feedback while monitoring participation and safety.</p></div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-date">2026</div>
+            <div><h3>AI Trainer – Training & Data Contribution Activities</h3><div class="org">MargVoice</div><p>Participated in AI training and data contribution activities, followed platform-specific task instructions and quality guidelines, and contributed to collaborative discussions about task interpretation and consistency.</p></div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-date">Jan 2023 – Apr 2023</div>
+            <div><h3>University Teaching Practicum / Student Teacher</h3><div class="org">Lavington Girls School</div><p>Prepared and delivered Mathematics and Business Studies lessons, developed assessments, reviewed learner answers, identified calculation and reasoning errors, and provided explanations and feedback to support learning.</p></div>
+          </article>
+        </div>
+        <div class="education-strip">
+          <div><strong>Bachelor of Education (Arts)</strong><p>Kenyatta University · Teaching subjects: Mathematics and Business Studies</p></div>
+          <div class="year">Completed July 2025</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="sample">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Demonstration</div>
+          <h2 class="section-title">Sample AI response review</h2>
+          <p class="section-intro">An illustrative example of how I would examine an educational answer, identify a mathematical error and produce a corrected explanation.</p>
+        </div>
+        <article class="sample-card">
+          <div class="sample-top"><h3>Mathematics · Circumference of a circle</h3><span>Worked evaluation example</span></div>
+          <div class="sample-content">
+            <div class="sample-grid">
+              <div class="answer-box">
+                <div class="answer-label">Original answer</div>
+                <p>“The circumference of a circle with a radius of 7 cm is 22 cm.”</p>
+              </div>
+              <div class="answer-box">
+                <div class="answer-label">Issue identified</div>
+                <p>The answer is incorrect. The circumference formula requires multiplying the radius by 2π, not using πr alone.</p>
+              </div>
+              <div class="answer-box">
+                <div class="answer-label">Verification</div>
+                <div class="calculation">C = 2πr<br>C = 2 × (22/7) × 7<br>C = 44 cm</div>
+              </div>
+              <div class="answer-box correct">
+                <div class="answer-label">Improved answer</div>
+                <p>The circumference is calculated using C = 2πr, where r is the radius. For a radius of 7 cm, the circumference is 44 cm. Therefore, 44 cm is correct, not 22 cm.</p>
+              </div>
+            </div>
+            <div class="criteria"><span>Formula accuracy</span><span>Correct calculation</span><span>Error identification</span><span>Clear explanation</span><span>Correct units</span></div>
+            <p class="disclaimer"><strong>Portfolio note:</strong> This is a self-created illustrative exercise demonstrating evaluation skills. It is not presented as a previous paid AI annotation assignment.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="credentials">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Qualifications</div>
+          <h2 class="section-title">Professional registration & certificates</h2>
+        </div>
+        <div class="credentials-grid">
+          <div class="credential"><b>Teachers Service Commission</b><span>Registered Teacher</span></div>
+          <div class="credential"><b>Microsoft Office / Computer Applications</b><span>Microsoft Office Specialist Excel / Certificate in Computer Applications – Global College</span></div>
+          <div class="credential"><b>Leadership Development & Mentorship</b><span>Kenyatta University Growing Leaders Program, 2022/2023 · Credit 1</span></div>
+          <div class="credential"><b>Certificate in Skating</b><span>Kenyatta University</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="eyebrow">Contact</div>
+            <h2>Let's connect.</h2>
+            <p>Available for 20+ hours per week and open to remote opportunities in AI evaluation, educational content review, Mathematics assessment and AI training projects.</p>
+            <div class="contact-details">
+              <a href="mailto:simon1nzomo@gmail.com">simon1nzomo@gmail.com</a>
+              <a href="tel:+254713550383">+254 713 550 383</a>
+              <span>Nairobi, Kenya</span>
+            </div>
+          </div>
+          <div class="contact-action"><a class="button button-light" href="mailto:simon1nzomo@gmail.com?subject=Professional%20opportunity">Email Simon ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Simon Mutuku Nzomo · Professional portfolio
+    <a class="backtop" href="#home">Back to top ↑</a>
+  </footer>
+</body>
+</html>
